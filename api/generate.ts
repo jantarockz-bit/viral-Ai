@@ -1,7 +1,8 @@
+
 // This file is a server-side only file.
 // It will be handled by a serverless function when deployed.
 import { GoogleGenAI, Type, Modality } from "@google/genai";
-import type { GeneratedContent, SocialContent, TitleWithScore, AspectRatio } from '../types';
+import type { GeneratedContent, SocialContent, TitleWithScore, AspectRatio } from '../src/types';
 
 // --- SERVER-SIDE ONLY AI LOGIC ---
 const getAiClient = () => {

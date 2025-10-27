@@ -9,12 +9,15 @@ interface State {
 }
 
 class ErrorBoundary extends Component<Props, State> {
-  // FIX: Initializing state as a class property.
-  // This is a more modern approach than using a constructor and avoids potential
-  // `this` context issues, resolving errors about `state` and `props` properties not existing.
-  state: State = {
-    hasError: false,
-  };
+  // FIX: Reverted to constructor-based state initialization.
+  // The class property syntax might not be correctly handled by the build setup,
+  // potentially causing issues with how `this.props` is resolved.
+  constructor(props: Props) {
+    super(props);
+    this.state = {
+      hasError: false,
+    };
+  }
 
   static getDerivedStateFromError(_: Error): State {
     // Update state so the next render will show the fallback UI.
