@@ -38,7 +38,7 @@ const TitleItem: React.FC<{ item: TitleWithScore; onCopy: (text: string) => void
                         {item.viralityScore}
                     </span>
                 )}
-                <button onClick={() => onCopy(item.title)} className="p-2 text-gray-500 hover:text-yellow-300" aria-label={`शीर्षक कॉपी करें: ${item.title}`}>
+                <button onClick={() => onCopy(item.title)} className="p-2 text-gray-500 hover:text-yellow-300" aria-label={`Copy title: ${item.title}`}>
                     <CopyIcon className="w-4 h-4" />
                 </button>
             </div>
@@ -52,7 +52,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, onRegene
   const [regenPrompt, setRegenPrompt] = useState('');
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
-  const isImage = useMemo(() => title === "जेनरेट किया गया थंबनेल" && typeof content === 'string' && content.length > 0, [title, content]);
+  const isImage = useMemo(() => title === "Generated Thumbnail" && typeof content === 'string' && content.length > 0, [title, content]);
   const hasContent = useMemo(() => {
     if (Array.isArray(content)) return content.length > 0;
     return !!content;
@@ -99,7 +99,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, onRegene
             className="w-full h-full object-cover rounded-md" 
           />
           <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-md">
-            <p className="text-white text-lg font-bold">फ़ुलस्क्रीन देखने के लिए डबल-क्लिक करें</p>
+            <p className="text-white text-lg font-bold">Double-click to view fullscreen</p>
           </div>
         </div>
       );
@@ -139,16 +139,16 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, onRegene
         <h3 className="text-xl font-bold text-yellow-400 font-orbitron">{title}</h3>
         <div className="flex items-center gap-2">
           {isImage && hasContent && (
-            <button onClick={handleDownload} className="p-2 text-gray-400 hover:text-yellow-300 transition-colors" aria-label="फोटो डाउनलोड करें">
+            <button onClick={handleDownload} className="p-2 text-gray-400 hover:text-yellow-300 transition-colors" aria-label="Download Image">
               <DownloadIcon className="w-5 h-5" />
             </button>
           )}
           {!isImage && hasContent && (
-              <button onClick={handleCopyAll} className="p-2 text-gray-400 hover:text-yellow-300 transition-colors" aria-label="सब कुछ कॉपी करें">
-                  {copied ? <span className="text-xs text-green-400">कॉपी हुआ!</span> : <CopyIcon className="w-5 h-5" />}
+              <button onClick={handleCopyAll} className="p-2 text-gray-400 hover:text-yellow-300 transition-colors" aria-label="Copy All">
+                  {copied ? <span className="text-xs text-green-400">Copied!</span> : <CopyIcon className="w-5 h-5" />}
               </button>
           )}
-          <button onClick={() => onRegenerate(title.toLowerCase().replace(/\s+/g, ''), regenPrompt)} disabled={isLoading} className="p-2 text-gray-400 hover:text-yellow-300 disabled:text-gray-600 disabled:cursor-not-allowed transition-colors" aria-label="कंटेंट फिर से बनाएं">
+          <button onClick={() => onRegenerate(title.toLowerCase().replace(/\s+/g, ''), regenPrompt)} disabled={isLoading} className="p-2 text-gray-400 hover:text-yellow-300 disabled:text-gray-600 disabled:cursor-not-allowed transition-colors" aria-label="Regenerate Content">
             <RegenerateIcon className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
         </div>
@@ -156,10 +156,10 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, onRegene
       <div className="flex-grow">
           {!hasContent && !isLoading && isImage ? (
             <div className="flex flex-col items-center justify-center h-full aspect-video bg-gray-900 rounded-md p-4 text-center">
-              <p className="font-semibold text-red-400">थंबनेल जनरेशन विफल रहा</p>
-              <p className="text-xs text-gray-400 mt-1 mb-3">मॉडल को सुरक्षा संबंधी चिंताएं हो सकती हैं। अपना प्रॉम्प्ट बेहतर करने का प्रयास करें।</p>
+              <p className="font-semibold text-red-400">Thumbnail Generation Failed</p>
+              <p className="text-xs text-gray-400 mt-1 mb-3">The model may have safety concerns. Try refining your prompt.</p>
               <button onClick={() => onRegenerate('thumbnailImage', regenPrompt)} className="px-3 py-1 text-xs font-semibold rounded-md bg-yellow-600 text-black hover:bg-yellow-500">
-                पुनः प्रयास करें
+                Try Again
               </button>
             </div>
           ) : renderContent()}
@@ -170,11 +170,11 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, onRegene
                 type="text"
                 value={regenPrompt}
                 onChange={(e) => setRegenPrompt(e.target.value)}
-                placeholder="सुधार के लिए प्रॉम्प्ट जोड़ें... (उदा., बैकग्राउंड को नीला करें)"
+                placeholder="Add a prompt to refine... (e.g., make the background blue)"
                 className="w-full p-2 bg-gray-800 border border-yellow-500/50 rounded-md text-sm text-gray-200 focus:outline-none focus:ring-1 focus:ring-yellow-400 placeholder-gray-500"
             />
             <button onClick={() => onRegenerate('thumbnailImage', regenPrompt)} disabled={isLoading} className="px-4 py-2 text-sm font-semibold rounded-md bg-yellow-600 text-black hover:bg-yellow-500 disabled:bg-gray-700 disabled:cursor-not-allowed whitespace-nowrap">
-                {isLoading ? '...' : 'फिर से बनाएं'}
+                {isLoading ? '...' : 'Regenerate'}
             </button>
         </div>
       )}

@@ -27,12 +27,12 @@ export const SocialPostCard: React.FC<SocialPostCardProps> = ({ platform, conten
   const platformConfig = {
     instagram: {
       Icon: InstagramIcon,
-      name: 'इंस्टाग्राम',
+      name: 'Instagram',
       gradient: 'from-pink-500 via-red-500 to-yellow-500',
     },
     facebook: {
       Icon: FacebookIcon,
-      name: 'फेसबुक',
+      name: 'Facebook',
       gradient: 'from-blue-600 to-blue-400',
     },
   };
@@ -46,14 +46,14 @@ export const SocialPostCard: React.FC<SocialPostCardProps> = ({ platform, conten
           <div className={`p-2 rounded-full bg-gradient-to-tr ${gradient}`}>
             <Icon className="w-6 h-6 text-white" />
           </div>
-          <h3 className="text-2xl font-bold text-gray-300 font-orbitron">{name} पोस्ट</h3>
+          <h3 className="text-2xl font-bold text-gray-300 font-orbitron">{name} Post</h3>
         </div>
         {content && (
            <div className="flex items-center gap-2">
-             <button onClick={handleCopy} className="p-2 text-gray-400 hover:text-yellow-300 transition-colors" aria-label="कंटेंट कॉपी करें">
-                {copied ? <span className="text-xs text-green-400">कॉपी हुआ!</span> : <CopyIcon className="w-5 h-5" />}
+             <button onClick={handleCopy} className="p-2 text-gray-400 hover:text-yellow-300 transition-colors" aria-label="Copy Content">
+                {copied ? <span className="text-xs text-green-400">Copied!</span> : <CopyIcon className="w-5 h-5" />}
              </button>
-             <button onClick={onGenerate} disabled={isLoading} className="p-2 text-gray-400 hover:text-yellow-300 disabled:text-gray-600 disabled:cursor-not-allowed transition-colors" aria-label="कंटेंट फिर से बनाएं">
+             <button onClick={onGenerate} disabled={isLoading} className="p-2 text-gray-400 hover:text-yellow-300 disabled:text-gray-600 disabled:cursor-not-allowed transition-colors" aria-label="Regenerate Content">
                 <RegenerateIcon className={`w-5 h-5 ${isLoading ? 'animate-spin' : ''}`} />
              </button>
            </div>
@@ -67,7 +67,7 @@ export const SocialPostCard: React.FC<SocialPostCardProps> = ({ platform, conten
             disabled={isLoading}
             className="px-6 py-2 bg-yellow-600/80 text-black font-semibold rounded-md hover:bg-yellow-500 disabled:bg-gray-700 disabled:text-gray-400 disabled:cursor-not-allowed transition-all duration-300 transform hover:scale-105"
           >
-            {`${name} के लिए बनाएं`}
+            {`Generate for ${name}`}
           </button>
         </div>
       )}
@@ -76,7 +76,7 @@ export const SocialPostCard: React.FC<SocialPostCardProps> = ({ platform, conten
          <div className="flex-grow flex items-center justify-center">
             <div className="text-center">
               <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-yellow-400"></div>
-              <p className="mt-2 text-sm text-yellow-300">बनाया जा रहा है...</p>
+              <p className="mt-2 text-sm text-yellow-300">Generating...</p>
             </div>
          </div>
       )}
@@ -84,11 +84,11 @@ export const SocialPostCard: React.FC<SocialPostCardProps> = ({ platform, conten
       {content && !isLoading && (
         <div className="space-y-4 animate-fade-in-fast">
           <div>
-            <h4 className="text-sm font-semibold text-gray-400 mb-1">कैप्शन</h4>
+            <h4 className="text-sm font-semibold text-gray-400 mb-1">Caption</h4>
             <p className="text-gray-300 bg-gray-900 p-3 rounded-md whitespace-pre-wrap max-h-28 overflow-y-auto">{content.caption}</p>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-gray-400 mb-2">हैशटैग</h4>
+            <h4 className="text-sm font-semibold text-gray-400 mb-2">Hashtags</h4>
             <div className="flex flex-wrap gap-2 max-h-24 overflow-y-auto">
               {(content.hashtags || []).map((tag, i) => (
                 <span key={i} className="text-xs py-1 px-2 bg-gray-800 text-cyan-300 rounded-full">{tag}</span>

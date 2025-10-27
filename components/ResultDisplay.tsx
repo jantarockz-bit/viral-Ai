@@ -30,7 +30,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="lg:col-span-2">
             <ResultCard 
-              title="जेनरेट किया गया थंबनेल" 
+              title="Generated Thumbnail" 
               content={content.thumbnailImage || ''} 
               onRegenerate={(prompt) => onRegenerate('thumbnailImage', prompt)}
               isLoading={regeneratingSection === 'thumbnailImage'}
@@ -38,7 +38,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         </div>
         <div className="lg:col-span-2">
             <ResultCard 
-              title="वायरल टाइटल्स" 
+              title="Viral Titles" 
               content={content.titles || []} 
               onRegenerate={() => onRegenerate('titles')}
               isLoading={regeneratingSection === 'titles'}
@@ -46,7 +46,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         </div>
         <div className="lg:col-span-2">
             <ResultCard 
-              title="अनुकूलित विवरण" 
+              title="Optimized Description" 
               content={content.description || ''}
               onRegenerate={() => onRegenerate('description')}
               isLoading={regeneratingSection === 'description'}
@@ -54,7 +54,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         </div>
          <div>
             <ResultCard 
-              title="ट्रेंडिंग हैशटैग" 
+              title="Trending Hashtags" 
               content={content.hashtags || []} 
               onRegenerate={() => onRegenerate('hashtags')}
               isLoading={regeneratingSection === 'hashtags'}
@@ -62,7 +62,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
         </div>
         <div>
             <ResultCard 
-              title="SEO टैग्स" 
+              title="SEO Tags" 
               content={content.tags || []} 
               onRegenerate={() => onRegenerate('tags')}
               isLoading={regeneratingSection === 'tags'}
@@ -73,7 +73,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
       {/* Social Media Section */}
       <div className="mt-16">
         <h2 className="text-3xl md:text-4xl font-bold text-center text-yellow-400 font-orbitron tracking-wider animate-glow mb-8">
-          सोशल मीडिया के लिए अनुकूलित करें
+          Optimize for Social Media
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <SocialPostCard 

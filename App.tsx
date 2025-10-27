@@ -54,7 +54,7 @@ function App() {
       const content = await generateInitialContent(topic, stylePrompt, userImage);
       setGeneratedContent(content);
     } catch (e: any) {
-      setError(`जनरेशन विफल रहा: ${e.message}`);
+      setError(`Generation failed: ${e.message}`);
     } finally {
       setIsLoading(false);
     }
@@ -74,7 +74,7 @@ function App() {
       });
 
     } catch (e: any) {
-      setError(`${section} को फिर से बनाने में त्रुटि: ${e.message}`);
+      setError(`Error regenerating ${section}: ${e.message}`);
     } finally {
       setRegeneratingSection(null);
     }
@@ -92,7 +92,7 @@ function App() {
         setFacebookContent(socialContent);
       }
     } catch (e: any) {
-      setError(`${platform} के लिए कंटेंट बनाने में त्रुटि: ${e.message}`);
+      setError(`Error creating content for ${platform}: ${e.message}`);
     } finally {
       setIsGeneratingSocial(null);
     }
@@ -108,9 +108,9 @@ function App() {
           <Header onReset={resetState} />
           {error && (
             <div className="my-4 p-4 bg-red-900/50 border border-red-500 rounded-lg text-red-300 text-center animate-fade-in-fast">
-              <p className="font-bold">एक त्रुटि हुई</p>
+              <p className="font-bold">An Error Occurred</p>
               <p className="text-sm mt-1">{error}</p>
-              <button onClick={() => setError(null)} className="mt-2 text-xs underline opacity-80 hover:opacity-100">हटाएं</button>
+              <button onClick={() => setError(null)} className="mt-2 text-xs underline opacity-80 hover:opacity-100">Dismiss</button>
             </div>
           )}
 

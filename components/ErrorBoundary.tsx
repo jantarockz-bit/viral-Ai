@@ -9,7 +9,10 @@ interface State {
 }
 
 class ErrorBoundary extends Component<Props, State> {
-  // FIX: Replaced state class property with constructor initialization for wider toolchain compatibility, which can resolve incorrect type errors.
+  // FIX: The explicit `state: State;` declaration was removed. The `state` property is
+  // already defined on the base `React.Component` class, and redeclaring it can
+  // cause issues with some TypeScript configurations, leading to errors like
+  // `this.props` not being recognized. Initializing state in the constructor is sufficient.
   constructor(props: Props) {
     super(props);
     this.state = {
@@ -32,15 +35,15 @@ class ErrorBoundary extends Component<Props, State> {
       // You can render any custom fallback UI
       return (
         <div className="flex flex-col items-center justify-center min-h-screen bg-gray-950 text-white p-4">
-            <h1 className="text-3xl font-bold text-red-500 mb-4 font-orbitron">उफ़! कुछ गलत हो गया।</h1>
+            <h1 className="text-3xl font-bold text-red-500 mb-4 font-orbitron">Oops! Something Went Wrong.</h1>
             <p className="text-lg text-gray-300 mb-6">
-                एक अप्रत्याशित त्रुटि हुई। हमारी टीम को सूचित कर दिया गया है।
+                An unexpected error occurred. Our team has been notified.
             </p>
             <button
                 onClick={() => window.location.reload()}
                 className="px-6 py-2 bg-yellow-600 text-black font-bold rounded-md hover:bg-yellow-500 transition-colors"
             >
-                पेज फिर से लोड करें
+                Reload Page
             </button>
         </div>
       );

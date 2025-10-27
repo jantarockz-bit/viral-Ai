@@ -29,7 +29,7 @@ export const LiveUserCounter: React.FC = () => {
           <span className="relative inline-flex rounded-full h-3 w-3 bg-yellow-500"></span>
         </span>
         <span className="font-bold">{userCount.toLocaleString()}</span>
-        <span>उपयोगकर्ता लाइव हैं</span>
+        <span>users online</span>
       </div>
     </div>
   );

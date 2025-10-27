@@ -18,7 +18,7 @@ export const DropdownMenu: React.FC = () => {
   }, []);
 
   const handleItemClick = (action: string) => {
-    alert(`${action} सुविधा जल्द ही आ रही है!`);
+    alert(`${action} feature is coming soon!`);
     setIsOpen(false);
   };
 
@@ -27,7 +27,7 @@ export const DropdownMenu: React.FC = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="p-2 rounded-full text-gray-400 hover:bg-gray-800/50 hover:text-yellow-300 transition-colors"
-        aria-label="विकल्प मेनू"
+        aria-label="Options menu"
       >
         <EllipsisVerticalIcon className="w-6 h-6" />
       </button>
@@ -38,34 +38,34 @@ export const DropdownMenu: React.FC = () => {
               href="#"
               onClick={(e) => {
                 e.preventDefault();
-                handleItemClick('मोबाइल OTP से लॉगिन');
+                handleItemClick('Login with Mobile OTP');
               }}
               className="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800/70 hover:text-yellow-300"
               role="menuitem"
             >
-              मोबाइल OTP से लॉगिन करें
+              Login with Mobile OTP
             </a>
             <a
               href="#"
               onClick={(e) => {
                 e.preventDefault();
-                handleItemClick('हमारे बारे में');
+                handleItemClick('About Us');
               }}
               className="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800/70 hover:text-yellow-300"
               role="menuitem"
             >
-              हमारे बारे में
+              About Us
             </a>
             <a
               href="#"
               onClick={(e) => {
                 e.preventDefault();
-                handleItemClick('संपर्क करें');
+                handleItemClick('Contact Us');
               }}
               className="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800/70 hover:text-yellow-300"
               role="menuitem"
             >
-              संपर्क करें
+              Contact Us
             </a>
           </div>
         </div>
