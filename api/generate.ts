@@ -13,32 +13,26 @@ const getAiClient = () => {
 }
 
 const parseJsonFromResponse = <T>(text: string): T => {
-    const match = text.match(/```json\s*([\s\S]*?)\s*```|({[\s\S]*})/);
-    if (!match) {
-        throw new Error("The model returned an unexpected text format. Please try again.");
+    // More robust regex to find JSON block
+    const match = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+    if (!match || !match[1]) {
+         try {
+            // Fallback for cases where the model doesn't use markdown
+            return JSON.parse(text) as T;
+        } catch (e) {
+            console.error("Failed to parse JSON directly and no markdown block found. Raw text:", text);
+            throw new Error("The AI returned an unexpected text format. Please try again.");
+        }
     }
-    const jsonString = match[1] || match[2];
+    const jsonString = match[1];
     try {
         return JSON.parse(jsonString) as T;
     } catch (e) {
-        console.error("Failed to parse JSON:", jsonString);
-        throw new Error("Failed to parse JSON from the model's response.");
+        console.error("Failed to parse JSON from markdown block:", jsonString);
+        throw new Error("Failed to parse the JSON returned by the AI.");
     }
 };
 
-const ensureCompleteContent = (partial: Partial<GeneratedContent>): GeneratedContent => {
-    const titles = (Array.isArray(partial.titles) ? partial.titles : [])
-        .filter(t => t && typeof t === 'object' && typeof t.title === 'string')
-        .map(t => ({ title: t.title, viralityScore: t.viralityScore || 'N/A' }));
-
-    return {
-        titles: titles.length > 0 ? titles : [{ title: "AI failed to generate a title.", viralityScore: "0/100" }],
-        description: typeof partial.description === 'string' ? partial.description : '',
-        hashtags: Array.isArray(partial.hashtags) ? partial.hashtags.filter(h => typeof h === 'string') : [],
-        tags: Array.isArray(partial.tags) ? partial.tags.filter(t => typeof t === 'string') : [],
-        thumbnailImage: typeof partial.thumbnailImage === 'string' ? partial.thumbnailImage : '',
-    };
-};
 
 const ensureCompleteSocialContent = (partial: Partial<SocialContent>): SocialContent => {
     return {
@@ -89,10 +83,11 @@ const generateThumbnail = async (
                 return { thumbnailImage: part.inlineData.data };
             }
         }
-        throw new Error("The model did not return an image.");
+        // If loop completes without returning, it means no image was found.
+        throw new Error("The model did not return an image. This could be due to a safety policy violation or an empty response. Please refine your prompt.");
     } catch (error: any) {
-        console.error("Thumbnail generation failed:", error);
-        // Return an empty string in an object to match the expected return type
+        console.error("Thumbnail generation failed:", error.message);
+        // Return an empty string in an object to signify failure to the frontend.
         return { thumbnailImage: '' };
     }
 };

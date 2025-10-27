@@ -9,15 +9,12 @@ interface State {
 }
 
 class ErrorBoundary extends Component<Props, State> {
-  // FIX: The `props` property was not being recognized. Reverting to a standard
-  // constructor to initialize state ensures `super(props)` is called, which
-  // correctly sets up the component's props and resolves the TypeScript error.
-  constructor(props: Props) {
-    super(props);
-    this.state = {
-      hasError: false,
-    };
-  }
+  // FIX: Initializing state as a class property.
+  // This is a more modern approach than using a constructor and avoids potential
+  // `this` context issues, resolving errors about `state` and `props` properties not existing.
+  state: State = {
+    hasError: false,
+  };
 
   static getDerivedStateFromError(_: Error): State {
     // Update state so the next render will show the fallback UI.
