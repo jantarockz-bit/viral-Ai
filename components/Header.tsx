@@ -24,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({ onReset }) => {
         </div>
         <div className="mt-4 inline-block">
             <p className="animate-subtitle-box text-sm md:text-lg font-bold text-black py-2 px-4 rounded-md tracking-wider shadow-lg">
-                Your Co-Pilot for YouTube Success
+                Expert AI Thumbnail Generator
             </p>
         </div>
       </button>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ResultCard } from './ResultCard';
 import { SocialPostCard } from './SocialPostCard';
-import type { GeneratedContent, SocialContent } from '../types';
+import type { GeneratedContent, SocialContent, AspectRatio } from '../types';
 
 type RegenerateSection = 'titles' | 'description' | 'hashtags' | 'tags' | 'thumbnailImage';
 
@@ -13,6 +13,7 @@ interface ResultDisplayProps {
   onGenerateSocial: (platform: 'instagram' | 'facebook') => void;
   regeneratingSection: RegenerateSection | null;
   isGeneratingSocial: 'instagram' | 'facebook' | null;
+  isThumbnailLoading: boolean;
 }
 
 export const ResultDisplay: React.FC<ResultDisplayProps> = ({ 
@@ -22,20 +23,26 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({
   onRegenerate, 
   onGenerateSocial,
   regeneratingSection,
-  isGeneratingSocial
+  isGeneratingSocial,
+  isThumbnailLoading,
 }) => {
   return (
-    <div className="mt-12 animate-fade-in">
+    <div className="mt-12 animate-fade-in-fast">
+      {/* THUMBNAIL IS THE HERO */}
+      <div className="mb-12">
+          <ResultCard 
+            title="Generated Thumbnail" 
+            content={content.thumbnailImage || ''} 
+            onRegenerate={(prompt) => onRegenerate('thumbnailImage', prompt)}
+            isLoading={isThumbnailLoading} // Use dedicated thumbnail loading state
+          />
+      </div>
+
       {/* YouTube Content */}
+      <h2 className="text-3xl md:text-4xl font-bold text-center text-yellow-400 font-orbitron tracking-wider animate-glow mb-8">
+          Content Strategy
+      </h2>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="lg:col-span-2">
-            <ResultCard 
-              title="Generated Thumbnail" 
-              content={content.thumbnailImage || ''} 
-              onRegenerate={(prompt) => onRegenerate('thumbnailImage', prompt)}
-              isLoading={regeneratingSection === 'thumbnailImage'}
-            />
-        </div>
         <div className="lg:col-span-2">
             <ResultCard 
               title="Viral Titles" 

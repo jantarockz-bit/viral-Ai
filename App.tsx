@@ -8,18 +8,22 @@ import { LiveUserCounter } from './components/LiveUserCounter';
 import ErrorBoundary from './components/ErrorBoundary';
 
 import {
-  generateInitialContent,
+  generateTextContent,
+  generateThumbnail,
   regenerateSection,
   generateSocialPost,
 } from './services/geminiService';
-import type { GeneratedContent, SocialContent } from './types';
+import type { GeneratedContent, SocialContent, AspectRatio } from './types';
 
 function App() {
   const [topic, setTopic] = useState('');
   const [stylePrompt, setStylePrompt] = useState('');
+  const [thumbnailPrompt, setThumbnailPrompt] = useState('');
+  const [aspectRatio, setAspectRatio] = useState<AspectRatio>('16:9');
   const [userImage, setUserImage] = useState<string | null>(null);
   
   const [isLoading, setIsLoading] = useState(false);
+  const [isThumbnailLoading, setIsThumbnailLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   
@@ -33,8 +37,12 @@ function App() {
   const resetState = () => {
     setTopic('');
     setStylePrompt('');
+    setThumbnailPrompt('');
+    setAspectRatio('16:9');
+
     setUserImage(null);
     setIsLoading(false);
+    setIsThumbnailLoading(false);
     setError(null);
     setUploadError(null);
     setGeneratedContent(null);
@@ -46,30 +54,54 @@ function App() {
 
   const handleGenerate = async () => {
     setIsLoading(true);
+    setIsThumbnailLoading(true);
     setError(null);
     setGeneratedContent(null);
     setInstagramContent(null);
     setFacebookContent(null);
+
     try {
-      const content = await generateInitialContent(topic, stylePrompt, userImage);
-      setGeneratedContent(content);
+      // Step 1: Generate text content first for a fast initial response
+      const textContent = await generateTextContent(topic, stylePrompt);
+      setGeneratedContent({ ...textContent, thumbnailImage: '' }); // Show text results immediately
+      setIsLoading(false); // Stop the main loader
+
+      // Step 2: Generate the thumbnail in the background
+      const thumbnailResult = await generateThumbnail(topic, stylePrompt, userImage, thumbnailPrompt, aspectRatio);
+      setGeneratedContent(prev => prev ? { ...prev, thumbnailImage: thumbnailResult.thumbnailImage } : null);
+
     } catch (e: any) {
       setError(`Generation failed: ${e.message}`);
+      setIsLoading(false); // Ensure main loader stops on error
     } finally {
-      setIsLoading(false);
+      setIsThumbnailLoading(false); // Thumbnail loading is finished (success or fail)
     }
   };
+
 
   const handleRegenerate = async (section: keyof GeneratedContent, newPrompt?: string) => {
     if (!generatedContent) return;
     setRegeneratingSection(section);
     setError(null);
+
+    // If regenerating thumbnail, use the dedicated state and a different loading indicator
+    if (section === 'thumbnailImage') {
+      setIsThumbnailLoading(true);
+    }
+    
     try {
-      const currentStylePrompt = section === 'thumbnailImage' && newPrompt ? newPrompt : stylePrompt;
-      const regeneratedData = await regenerateSection(section, topic, currentStylePrompt, userImage, generatedContent);
+       const regeneratedData = await regenerateSection(
+        section, 
+        topic, 
+        stylePrompt, 
+        userImage, 
+        generatedContent,
+        section === 'thumbnailImage' ? newPrompt : undefined, // pass new prompt only for thumbnail
+        aspectRatio
+      );
       
       setGeneratedContent(prev => {
-        if (!prev) return null; // Safety check
+        if (!prev) return null;
         return { ...prev, ...regeneratedData };
       });
 
@@ -77,6 +109,9 @@ function App() {
       setError(`Error regenerating ${section}: ${e.message}`);
     } finally {
       setRegeneratingSection(null);
+      if (section === 'thumbnailImage') {
+        setIsThumbnailLoading(false);
+      }
     }
   };
 
@@ -120,6 +155,10 @@ function App() {
               setTopic={setTopic}
               stylePrompt={stylePrompt}
               setStylePrompt={setStylePrompt}
+              thumbnailPrompt={thumbnailPrompt}
+              setThumbnailPrompt={setThumbnailPrompt}
+              aspectRatio={aspectRatio}
+              setAspectRatio={setAspectRatio}
               userImage={userImage}
               setUserImage={setUserImage}
               onGenerate={handleGenerate}
@@ -140,6 +179,7 @@ function App() {
               onGenerateSocial={handleGenerateSocial}
               regeneratingSection={regeneratingSection}
               isGeneratingSocial={isGeneratingSocial}
+              isThumbnailLoading={isThumbnailLoading}
             />
           )}
         </main>

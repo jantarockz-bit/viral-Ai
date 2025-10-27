@@ -9,10 +9,9 @@ interface State {
 }
 
 class ErrorBoundary extends Component<Props, State> {
-  // FIX: The explicit `state: State;` declaration was removed. The `state` property is
-  // already defined on the base `React.Component` class, and redeclaring it can
-  // cause issues with some TypeScript configurations, leading to errors like
-  // `this.props` not being recognized. Initializing state in the constructor is sufficient.
+  // FIX: The `props` property was not being recognized. Reverting to a standard
+  // constructor to initialize state ensures `super(props)` is called, which
+  // correctly sets up the component's props and resolves the TypeScript error.
   constructor(props: Props) {
     super(props);
     this.state = {
