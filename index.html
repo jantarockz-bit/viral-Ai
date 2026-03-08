@@ -1,94 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Viral AI - Expert Thumbnail Generator</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Orbitron:wght@900&display=swap" rel="stylesheet">
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: 'Roboto Mono', monospace;
-      }
-      .font-orbitron {
-        font-family: 'Orbitron', sans-serif;
-      }
-      .animate-glow {
-        animation: glow 2s ease-in-out infinite alternate;
-      }
-      @keyframes glow {
-        from {
-          text-shadow: 0 0 5px #facc15, 0 0 10px #facc15, 0 0 15px #facc15;
-        }
-        to {
-          text-shadow: 0 0 10px #eab308, 0 0 20px #eab308, 0 0 30px #eab308;
-        }
-      }
-      @keyframes rainbow-glow {
-        0%, 100% { --glow-color: rgba(239, 68, 68, 0.3); } /* Red */
-        16% { --glow-color: rgba(251, 146, 60, 0.3); } /* Orange */
-        33% { --glow-color: rgba(234, 179, 8, 0.3); } /* Yellow */
-        50% { --glow-color: rgba(34, 197, 94, 0.3); } /* Green */
-        66% { --glow-color: rgba(59, 130, 246, 0.3); } /* Blue */
-        83% { --glow-color: rgba(139, 92, 246, 0.3); } /* Violet */
-      }
-      .bg-animated {
-        --glow-color: rgba(239, 68, 68, 0.3);
-        background-color: #000000;
-        background-image: 
-          radial-gradient(ellipse 80% 80% at 50% -20%, var(--glow-color), rgba(255,255,255,0)),
-          repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 20px),
-          repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 20px);
-        animation: bg-pan 15s linear infinite, rainbow-glow 30s ease-in-out infinite;
-      }
-      @keyframes bg-pan {
-        0% { background-position: 0% 0%; }
-        100% { background-position: 20px 20px; }
-      }
-      @keyframes fade-in-fast {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      .animate-fade-in-fast {
-          animation: fade-in-fast 0.2s ease-in-out;
-      }
-      .animate-subtitle-box {
-        animation: subtitle-glow 3s ease-in-out infinite alternate;
-        background-image: linear-gradient(90deg, #facc15, #f97316, #eab308, #facc15);
-        background-size: 200% 200%;
-      }
-      @keyframes subtitle-glow {
-        from {
-            background-position: 0% 50%;
-            box-shadow: 0 0 10px #eab308, 0 0 15px #eab308;
-        }
-        to {
-            background-position: 100% 50%;
-            box-shadow: 0 0 15px #f97316, 0 0 25px #f97316;
-        }
-      }
-    </style>
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0",
-    "vite": "https://aistudiocdn.com/vite@^7.1.12",
-    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.0"
-  }
-}
-</script>
-</head>
-  <body class="bg-black text-gray-200">
+    <title>Janta Rockz AI Newsroom</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" />
+    <script src="https://cdn.jsdelivr.net/npm/fabric@5.4.0/dist/fabric.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  </head>
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
